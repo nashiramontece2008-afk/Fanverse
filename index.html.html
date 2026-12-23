@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FanVerse | Tu universo fandom</title>
+    <!-- Google Fonts para tipografías modernas -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- ESTILOS GENERALES Y TEMA NEÓN/OTAKU --- */
+        :root {
+            --bg-color: #0b0914;
+            --card-bg: #161224;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- CABECERA (Buscador y Logo) --- */
+        header {
+            background-color: rgba(11, 9, 20, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Barra de Búsqueda */
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: #1f1a3a;
+            border-radius: 50px;
+            padding: 0.4rem 1rem;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            width: 100%;
+            max-width: 450px;
+            transition: all 0.3s ease;
+        }
+
+        .search-container:focus-within {
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+        }
+
+        .search-container input {
+            background: none;
+            border: none;
+            color: white;
+            padding: 0.4rem;
+            width: 100%;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .search-container button {
+            background: none;
+            border: none;
+            color: var(--accent-purple);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        /* --- MENÚ DE NAVEGACIÓN --- */
+        nav {
+            background-color: #120e24;
+            border-bottom: 1px solid rgba(236, 72, 153, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0.5rem 0;
+            overflow-x: auto;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-main);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15%;
+            width: 70%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+            border-radius: 10px;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Estructura para ocultar/mostrar pestañas */
+        .page-tab {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page-tab.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ELEMENTOS COMUNES --- */
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.15);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.2rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-price {
+            color: var(--accent-pink);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* --- SECCIÓN 1: INICIO --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.1)), url('https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1200&auto=format&fit=crop') no-repeat center/cover;
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- SECCIÓN 2: K-POP (Filtros Idols) --- */
+        .kpop-selector {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .btn-kpop {
+            background-color: #120e24;
+            border: 2px solid var(--accent-purple);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-kpop.active, .btn-kpop:hover {
+            background: linear-gradient(45deg, var(--accent-purple), var(--accent-pink));
+            border-color: transparent;
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+        }
+
+        .member-container {
+            margin-top: 1.5rem;
+        }
+
+        /* --- SECCIÓN 3: MANGAS (Blanco y Negro a Color) --- */
+        .manga-card img {
+            filter: grayscale(100%); /* Portada en Blanco y Negro */
+            transition: filter 0.5s ease, transform 0.5s ease;
+        }
+
+        .manga-card:hover img {
+            filter: grayscale(0%); /* Se vuelve a color al pasar el cursor */
+            transform: scale(1.03);
+        }
+
+        .manga-genres {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-genre {
+            background-color: #1c1833;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-genre.active, .btn-genre:hover {
+            background-color: var(--accent-purple);
+            color: white;
+        }
+
+        /* --- SECCIÓN 5: WATTPAD (Estilo Reseñas) --- */
+        .fanfic-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .fanfic-img {
+            width: 120px;
+            height: 180px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .fanfic-details {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .fanfic-title {
+            font-size: 1.3rem;
+            color: var(--accent-pink);
+            margin-bottom: 0.5rem;
+        }
+
+        .stars {
+            color: #f59e0b;
+            margin-bottom: 0.8rem;
+        }
+
+        .badge-wattpad {
+            display: inline-block;
+            background-color: #ff6600; /* Color oficial Wattpad */
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+
+        .btn-read {
+            display: inline-block;
+            background-color: #ff6600;
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .btn-read:hover {
+            background-color: #e05500;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #06050b;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(139, 92, 246, 0.1);
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        footer span {
+            color: var(--accent-pink);
+        }
+
+        /* --- NUEVA IDENTIDAD VISUAL: CREMA, LILA Y TURQUESA --- */
+        :root {
+            --bg-color: #f7f5ff;
+            --card-bg: #ffffff;
+            --accent-purple: #7565d8;
+            --accent-pink: #f078a8;
+            --text-main: #292542;
+            --text-muted: #77748f;
+            --ink: #292542;
+            --soft-lilac: #eeeaff;
+            --mint: #dff7ef;
+            --line: #e9e5f5;
+            --shadow: 0 14px 36px rgba(70, 54, 125, .09);
+        }
+        body { background: var(--bg-color); color: var(--text-main); }
+        header { background: rgba(250,248,255,.94); border-bottom: 1px solid var(--line); }
+        .logo { letter-spacing: -1px; text-transform: none; }
+        .search-container { background: #fff; border-color: var(--line); }
+        .search-container input { color: var(--ink); }
+        .search-container input::placeholder { color: #aaa5bd; }
+        .search-container button { color: var(--accent-purple); }
+        nav { background: rgba(255,255,255,.86); border-bottom: 1px solid var(--line); }
+        .nav-link { color: #77748f; }
+        .nav-link:hover, .nav-link.active { color: var(--accent-purple); }
+        .nav-link.active::after { background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink)); }
+        h2 { background: none; -webkit-text-fill-color: initial; color: var(--ink); }
+        .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 4px 18px rgba(70,54,125,.035); }
+        .card:hover { box-shadow: var(--shadow); border-color: #d7cff8; }
+        .card img { background: #f0edfa; }
+        .card-title { color: var(--ink); }
+        .card-price { color: #7161cf; }
+        .hero {
+            background: linear-gradient(115deg, rgba(42,35,83,.87), rgba(117,101,216,.60)), url('https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1400&auto=format&fit=crop') center/cover;
+            border: 0; box-shadow: var(--shadow); padding: 4.4rem 2rem; overflow: hidden;
+        }
+        .hero h1 { color: white; }
+        .hero p { color: #f1edff; }
+        .hero-note { color: #f9d5e5; margin-top: 1.5rem; font-size: .85rem; letter-spacing: 1px; }
+        .hero-note span { padding: 0 .7rem; color: #f4a7c8; }
+        .hero-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:.8rem; }
+        .primary-btn, .secondary-btn, .header-btn {
+            border: 0; border-radius: 999px; padding: .85rem 1.25rem; font: inherit; font-weight: 600; cursor: pointer;
+            transition: transform .2s, box-shadow .2s, background .2s;
+        }
+        .primary-btn { background: linear-gradient(120deg, #7565d8, #a18ce9); color: #fff; box-shadow: 0 7px 18px rgba(117,101,216,.22); }
+        .secondary-btn { color: white; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.48); }
+        .primary-btn:hover, .secondary-btn:hover, .header-btn:hover { transform: translateY(-2px); }
+        .header-actions { display:flex; gap:.55rem; align-items:center; }
+        .header-btn { background:#eeeaff; color:#5d50b5; padding:.65rem .9rem; white-space:nowrap; }
+        .cart-btn { background:#e0f7ef; color:#267b65; }
+        .cart-btn b { display:inline-grid; place-items:center; min-width:20px; height:20px; border-radius:50%; background:#267b65; color:white; font-size:.72rem; margin-left:.2rem; }
+        .welcome-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:0 0 3rem; }
+        .welcome-strip > div { display:flex; align-items:center; gap:.9rem; background:#fff; border:1px solid var(--line); padding:1rem 1.2rem; border-radius:16px; }
+        .welcome-strip i { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; background:var(--soft-lilac); color:var(--accent-purple); }
+        .welcome-strip b, .welcome-strip small { display:block; }
+        .welcome-strip b { font-size:.9rem; color:var(--ink); }
+        .welcome-strip small { font-size:.75rem; color:var(--text-muted); margin-top:.15rem; }
+        .section-kicker { display:inline-block; margin-left:.5rem; color:#a29bbd; font-size:.7rem; letter-spacing:1.3px; vertical-align:middle; }
+        .kpop-selector, .manga-genres { flex-wrap:wrap; }
+        .btn-kpop { background:#fff; border-color:#d9d2fa; color:#5d50b5; }
+        .btn-kpop.active, .btn-kpop:hover { background:linear-gradient(45deg,#7565d8,#a18ce9); }
+        .btn-genre { background:#fff; border-color:var(--line); color:var(--text-muted); }
+        .btn-genre.active, .btn-genre:hover { background:var(--accent-purple); color:white; }
+        .manga-card img { filter:grayscale(65%); }
+        .fanfic-card { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 4px 18px rgba(70,54,125,.04); }
+        .fanfic-title { color:#7565d8; }
+        .btn-read { background:#f078a8; }
+        .btn-read:hover { background:#dc5e91; }
+        footer { background:#292542; color:#c6c1dc; border:0; }
+        footer span { color:#f078a8; }
+        .section-heading { display:flex; justify-content:space-between; gap:1rem; align-items:end; flex-wrap:wrap; margin-bottom:1.2rem; }
+        .section-heading h2 { margin:.25rem 0 0; }
+        .section-heading p { color:var(--text-muted); font-size:.9rem; max-width:380px; }
+        .eyebrow { color:#8b7bd9; font-size:.72rem; font-weight:800; letter-spacing:1.7px; }
+        .card-actions { display:flex; gap:.5rem; padding:0 1.2rem 1.2rem; }
+        .small-action { flex:1; border:1px solid var(--line); border-radius:10px; background:#f8f6ff; color:#6557bd; padding:.6rem; font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
+        .small-action:hover { background:#eeeaff; }
+        .small-action.favorite-on { color:#e65c94; background:#fff0f6; border-color:#ffd2e3; }
+        .empty-state { text-align:center; color:var(--text-muted); padding:3rem 1rem; line-height:2; }
+        .empty-state i { font-size:2rem; color:#d4ccef; }
+        .empty-state small { font-size:.85rem; }
+        .modal-backdrop { display:none; position:fixed; inset:0; z-index:500; background:rgba(35,28,63,.48); backdrop-filter:blur(6px); padding:1rem; align-items:center; justify-content:center; }
+        .modal-backdrop.open { display:flex; }
+        .modal-card { position:relative; width:min(100%,430px); background:white; border:1px solid var(--line); border-radius:24px; padding:2rem; box-shadow:0 24px 80px rgba(30,20,70,.22); max-height:90vh; overflow:auto; }
+        .modal-card h2 { margin:.45rem 0 .4rem; font-size:1.7rem; }
+        .modal-copy, .form-message { color:var(--text-muted); font-size:.83rem; line-height:1.6; }
+        .modal-icon { width:48px; height:48px; border-radius:15px; background:var(--soft-lilac); color:var(--accent-purple); display:grid; place-items:center; font-size:1.2rem; margin-bottom:1rem; }
+        .modal-close { position:absolute; right:1rem; top:.7rem; border:0; background:transparent; color:#827b9b; font-size:1.8rem; cursor:pointer; }
+        #login-form { display:grid; gap:.5rem; margin-top:1.2rem; }
+        #login-form label { color:var(--ink); font-size:.83rem; font-weight:600; margin-top:.4rem; }
+        #login-form input { border:1px solid var(--line); border-radius:11px; padding:.85rem; outline:none; font:inherit; }
+        #login-form input:focus { border-color:#9a8ce5; box-shadow:0 0 0 3px #eeeaff; }
+        .full-btn { width:100%; margin-top:.8rem; }
+        .form-message { margin-top:1rem; }
+        .cart-line { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.85rem 0; border-bottom:1px solid var(--line); }
+        .cart-line small { display:block; color:var(--text-muted); }
+        .cart-line button { border:0; background:#fff0f6; color:#d64d88; border-radius:8px; padding:.4rem .6rem; cursor:pointer; }
+        .cart-total { display:flex; justify-content:space-between; padding:1.2rem 0 .3rem; color:var(--ink); }
+        .cart-total strong { color:#7565d8; font-size:1.2rem; }
+        @media (max-width: 760px) {
+            .header-container { padding:1rem; }
+            .header-container { justify-content:center; }
+            .logo { width:100%; text-align:center; }
+            .search-container { max-width:none; order:2; }
+            .header-actions { order:3; justify-content:center; width:100%; }
+            .nav-container { justify-content:flex-start; padding:.5rem; }
+            .nav-link { padding:.8rem .95rem; white-space:nowrap; }
+            main { padding:1.1rem; }
+            .hero { padding:3rem 1.2rem; }
+            .hero h1 { font-size:2.1rem; }
+            .hero p { font-size:1rem; }
+            .welcome-strip { grid-template-columns:1fr; gap:.65rem; margin-bottom:2.2rem; }
+            .grid { grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:1rem; }
+            .card img { height:210px; }
+            .card-body { padding:1rem; }
+            .card-title { font-size:.95rem; }
+            .card-price { font-size:1.05rem; }
+            .kpop-selector { gap:.7rem; }
+            .btn-kpop { padding:.8rem 1.5rem; }
+            .fanfic-card { gap:1rem; padding:1rem; }
+            .fanfic-img { width:90px; height:135px; }
+            .fanfic-details { min-width:170px; }
+            .modal-card { padding:1.5rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA PRINCIPAL -->
+    <header>
+        <div class="header-container">
+            <div class="logo">FanVerse</div>
+            <!-- Barra de búsqueda rápida -->
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Buscar mangas, grupos, mercancía...">
+                <button onclick="buscarContenido()"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn" onclick="openLogin()"><i class="fa-regular fa-user"></i> <span>Mi cuenta</span></button>
+                <button class="header-btn cart-btn" onclick="openCart()"><i class="fa-solid fa-bag-shopping"></i> <span>Carrito</span><b id="cart-count">0</b></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENÚ DE CATEGORÍAS (Vínculos principales) -->
+    <nav>
+        <div class="nav-container">
+            <a class="nav-link active" onclick="switchPage('tab-inicio', this)">Inicio</a>
+            <a class="nav-link" onclick="switchPage('tab-kpop', this)">K-Pop</a>
+            <a class="nav-link" onclick="switchPage('tab-mangas', this)">Mangas</a>
+            <a class="nav-link" onclick="switchPage('tab-anime', this)">Anime</a>
+            <a class="nav-link" onclick="switchPage('tab-wattpad', this)">Wattpad</a>
+            <a class="nav-link" onclick="switchPage('tab-favoritos', this)">♡ Favoritos</a>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO DE LAS PÁGINAS -->
+    <main>
+
+        <!-- 1. PÁGINA DE INICIO (tab-inicio) -->
+        <section id="tab-inicio" class="page-tab active">
+            <div class="hero">
+                <h1>Bienvenido a FanVerse</h1>
+                <p>Tu universo favorito de K-Pop, mangas, anime y fanfics, en un solo lugar.</p>
+                <div class="hero-actions">
+                    <button class="primary-btn" onclick="switchPage('tab-anime', document.querySelectorAll('.nav-link')[3])">Explorar colección <i class="fa-solid fa-arrow-right"></i></button>
+                    <button class="secondary-btn" onclick="switchPage('tab-kpop', document.querySelectorAll('.nav-link')[1])">Ver K-Pop</button>
+                </div>
+                <div class="hero-note"><span>✦</span> Hecho por fans, para fans <span>✦</span></div>
+            </div>
+            <div class="welcome-strip">
+                <div><i class="fa-solid fa-heart"></i><span><b>Tu fandom</b><small>Todo lo que te encanta</small></span></div>
+                <div><i class="fa-solid fa-book-open"></i><span><b>Nuevas historias</b><small>Encuentra tu próxima lectura</small></span></div>
+                <div><i class="fa-solid fa-star"></i><span><b>Favoritos</b><small>Guarda lo que te gusta</small></span></div>
+            </div>
+            <h2>Novedades destacadas <span class="section-kicker">SELECCIÓN FANVERSE</span></h2>
+            <div class="grid" id="inicio-novedades">
+                <!-- Tarjeta 1 (K-pop) -->
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR39HaHZnuPwz6FpctrRxc-X7wfpwLVCMab6z3mQJ5W0A&s=10" alt="Álbum Kpop" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-title">Photocard Especial de Jungkook (BTS)</div>
+                        <p class="card-price">$8.00</p>
+                    </div>
+                </div>
+                <!-- Tarjeta 2 (Manga B/N) -->
+                <div class="card manga-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU1d8OWogrhfX22lkRVE0jOgAwQ-sdstgSrpLcyzzDHg&s=10" alt="Manga Shonen" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-title">Demon Slayer Vol. 1 (Español)</div>
+                        <p class="card-price">$12.90</p>
+                    </div>
+                </div>
+                <!-- Tarjeta 3 (Anime Figuras) -->
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHNJVx9kun8Tl6cMyxFTc460xpZkWL8gjkERfSlISDZBCBas9ikqw3X83L&s=10" alt="Figura Anime" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-title">Figura Luffy Nika Gear 5</div>
+                        <p class="card-price">$89.00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PÁGINA DE K-POP (tab-kpop) -->
+        <section id="tab-kpop" class="page-tab">
+            <h2>Artículos de K-Pop por Integrante</h2>
+            <!-- Selector de Grupo -->
+            <div class="kpop-selector">
+                <button class="btn-kpop active" onclick="filterKpopGroup('bts', this)">BTS</button>
+                <button class="btn-kpop" onclick="filterKpopGroup('blackpink', this)">BLACKPINK</button>
+            </div>
+
+            <!-- Contenedor dinámico de mercancía por idol -->
+            <div class="grid" id="kpop-items-grid">
+                <!-- Se cargará mediante JavaScript -->
+            </div>
+        </section>
+
+        <!-- 3. PÁGINA DE MANGAS (tab-mangas) -->
+        <section id="tab-mangas" class="page-tab">
+            <h2>Catálogo de Mangas (Efecto B/N)</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Pasa el mouse sobre las portadas para verlas a color.</p>
+            
+            <div class="manga-genres">
+                <button class="btn-genre active" onclick="filterMangaGenre('todos', this)">Todos</button>
+                <button class="btn-genre" onclick="filterMangaGenre('shonen', this)">Shonen</button>
+                <button class="btn-genre" onclick="filterMangaGenre('shojo', this)">Shojo</button>
+                <button class="btn-genre" onclick="filterMangaGenre('seinen', this)">Seinen</button>
+            </div>
+
+            <div class="grid" id="manga-items-grid">
+                <!-- Cargado dinámicamente -->
+            </div>
+        </section>
+
+        <!-- 4. PÁGINA DE ANIME (tab-anime) -->
+        <section id="tab-anime" class="page-tab">
+            <h2>Novedades de Anime y Coleccionables</h2>
+            <div class="grid" id="anime-items-grid">
+                <!-- Cargado dinámicamente -->
+            </div>
+        </section>
+
+        <!-- 5. PÁGINA DE WATTPAD (tab-wattpad) -->
+        <section id="tab-wattpad" class="page-tab">
+            <h2>El Rincón de Wattpad y Fanfics</h2>
+            <div id="wattpad-items-list">
+                <!-- Cargado dinámicamente -->
+            </div>
+        </section>
+
+        <!-- 6. FAVORITOS -->
+        <section id="tab-favoritos" class="page-tab">
+            <div class="section-heading">
+                <div><span class="eyebrow">TU COLECCIÓN PERSONAL</span><h2>Mis favoritos ♡</h2></div>
+                <p>Guarda aquí los artículos que quieras volver a encontrar.</p>
+            </div>
+            <div class="grid" id="favorites-grid"></div>
+            <p id="favorites-empty" class="empty-state"><i class="fa-regular fa-heart"></i><br> Todavía no tienes favoritos.<br><small>Pulsa el corazón de cualquier artículo para guardarlo.</small></p>
+        </section>
+
+    </main>
+
+    <!-- MODAL DE INICIO DE SESIÓN -->
+    <div class="modal-backdrop" id="login-modal" onclick="closeModalOutside(event, 'login-modal')">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="login-title">
+            <button class="modal-close" onclick="closeLogin()" aria-label="Cerrar">×</button>
+            <div class="modal-icon"><i class="fa-regular fa-user"></i></div>
+            <span class="eyebrow">BIENVENIDO/A DE NUEVO</span>
+            <h2 id="login-title">Entra a tu universo</h2>
+            <p class="modal-copy">Inicia sesión en esta demo para personalizar tu experiencia.</p>
+            <form id="login-form">
+                <label for="login-email">Correo electrónico</label>
+                <input id="login-email" type="email" placeholder="tu@correo.com" required>
+                <label for="login-password">Contraseña</label>
+                <input id="login-password" type="password" placeholder="Mínimo 4 caracteres" minlength="4" required>
+                <button class="primary-btn full-btn" type="submit">Iniciar sesión</button>
+            </form>
+            <p id="login-message" class="form-message">Demo local: no se envían datos a ningún servidor.</p>
+        </div>
+    </div>
+
+    <!-- MODAL DEL CARRITO -->
+    <div class="modal-backdrop" id="cart-modal" onclick="closeModalOutside(event, 'cart-modal')">
+        <div class="modal-card cart-modal-card" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+            <button class="modal-close" onclick="closeCart()" aria-label="Cerrar">×</button>
+            <span class="eyebrow">TU SELECCIÓN</span>
+            <h2 id="cart-title">Mi carrito</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total"><span>Total estimado</span><strong id="cart-total">$0.00</strong></div>
+            <button class="primary-btn full-btn" onclick="checkoutDemo()">Continuar (demo)</button>
+            <p class="form-message">Este carrito es una demostración: no procesa pagos ni pedidos reales.</p>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2026 FanVerse. Creado con <span>❤</span> para los fans del Anime, Manga y K-Pop.</p>
+    </footer>
+
+    <!-- JAVASCRIPT DINÁMICO -->
+    <script>
+        // --- BASE DE DATOS MOCK DE PRODUCTOS Y ARTÍCULOS ---
+        const kpopProducts = [
+            { id: 1, name: "Photocard Firmada - Jungkook", group: "bts", member: "Jungkook", price: 8.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKTzNH52ddQc0Pje2MdKQ3UpDxVGyIlN4bNKdA4ccZfg&s=10" },
+            { id: 2, name: "Sudadera 'Dynamite' - RM", group: "bts", member: "RM", price: 9.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR213KK-B36cmkyf3JmeFvutCHZToVn9ZhVU6-wtVBFNA&s=10" },
+            { id: 3, name: "Llavero Acrílico - Jimin", group: "bts", member: "Jimin", price: 2.50, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxcESeOqI6HsJU-F3kmRJrk4CBVX52L36F4c16CvDA3Q&s=10" },
+            { id: 4, name: "Poster Oficial - Lisa", group: "blackpink", member: "Lisa", price: 7.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAxb9V7wnMw9JM_HqO8KrI6x9bG93BBDQ3jV5jwIIv_Q&s=10" },
+            { id: 5, name: "Set Photocards Pink Venom - Jennie", group: "blackpink", member: "Jennie", price: 6.50, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-n9KCmBEpZ5go_VkAAgb2enjwM9f7h1VxBHw4UMsrqw&s=10" },
+            { id: 6, name: "Gorra 'Born Pink' - Rosé", group: "blackpink", member: "Rosé", price: 6.50, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDnZVvcmNve8FzabeoHhi3MBwI-AebNNSjQzyy-nzzng&s" }
+        ];
+
+        const mangaProducts = [
+            { id: 1, name: "Demon Slayer Vol. 1", genre: "shonen", price: 12.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU1d8OWogrhfX22lkRVE0jOgAwQ-sdstgSrpLcyzzDHg&s=10" },
+            { id: 2, name: "Ao Haru Ride Vol. 3", genre: "shojo", price: 14.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV5wqUYbKoMBc8nJFTuPGGIBZhnSUfTvtUnkS-2C-8wQ&s=10" },
+            { id: 3, name: "Berserk Edición Deluxe Vol. 12", genre: "seinen", price: 20.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9azrQ7ot-DEtnnXcahFAgjV_8khT1aTd0S-ysgs41Jw&s=10" },
+            { id: 4, name: "My Hero Academia Vol. 25", genre: "shonen", price: 13.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRecRInZEofdT-35TeG5X5ukBmkPFEkSLmog8q2Nm8xXQ&s=10" }
+        ];
+
+        const animeProducts = [
+            { id: 1, name: "Figura Luffy Gear 5 Colección", price: 89.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJX5Yz18bG9C-G8M5Cxdhl7mHFGCJlXfaFjSYkOVaWaA&s=10" },
+            { id: 2, name: "Llavero de Goma Anya Forger", price: 3.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDEtwHLA79eLWF4A524GhJKkBqnFptN3kO2CV-Li1xFg&s=10" },
+            { id: 3, name: "Póster de Chainsaw Man High-Res", price: 8.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQprFfr-lS5q4LwIu0Ife9kEXjTocLvYI8wrTP6i5-qkw&s=10" }
+        ];
+
+        const wattpadStories = [
+            { id: 1, title: "Estrellas en el Escenario", author: "Sof_KpopWriter", score: "★★★★★", reviews: 4.9, synopsis: "Un romance secreto en el exigente mundo de los idols de Seúl. Un miembro de BTS y una solista tendrán que elegir entre sus carreras o el amor.", img: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=400&auto=format&fit=crop", url: "https://www.wattpad.com" },
+            { id: 2, title: "El Guerrero del Viento", author: "AnimeFanboy_99", score: "★★★★☆", reviews: 4.2, synopsis: "Fanfic ubicado en el universo de Demon Slayer. Una historia llena de acción donde un nuevo espadachín busca vengar a su clan caído.", img: "https://images.unsplash.com/photo-1532012197267-da84d127e765?q=80&w=400&auto=format&fit=crop", url: "https://www.wattpad.com" }
+        ];
+
+        // --- SISTEMA DE PÁGINAS (TABS) ---
+        function switchPage(pageId, element) {
+            // Desactivar todos los enlaces y pestañas
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelectorAll('.page-tab').forEach(tab => tab.classList.remove('active'));
+
+            // Activar el enlace seleccionado y su pestaña correspondiente
+            element.classList.add('active');
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // --- CARGAR PRODUCTOS DINÁMICAMENTE ---
+        function renderKpopItems(filteredList) {
+            const grid = document.getElementById('kpop-items-grid');
+            grid.innerHTML = "";
+            filteredList.forEach(item => {
+                grid.innerHTML += `
+                    <div class="card">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="card-body">
+                            <span style="font-size: 0.8rem; color: var(--accent-pink); font-weight: bold;">Idol: ${item.member}</span>
+                            <div class="card-title" style="margin-top: 0.2rem;">${item.name}</div>
+                            <p class="card-price">$${item.price.toFixed(2)} USD</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterKpopGroup(group, button) {
+            document.querySelectorAll('.btn-kpop').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            
+            const filtered = kpopProducts.filter(item => item.group === group);
+            renderKpopItems(filtered);
+        }
+
+        function renderMangaItems(filteredList) {
+            const grid = document.getElementById('manga-items-grid');
+            grid.innerHTML = "";
+            filteredList.forEach(item => {
+                grid.innerHTML += `
+                    <div class="card manga-card">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="card-body">
+                            <span style="font-size: 0.8rem; color: var(--accent-purple); text-transform: uppercase;">${item.genre}</span>
+                            <div class="card-title" style="margin-top: 0.2rem;">${item.name}</div>
+                            <p class="card-price">$${item.price.toFixed(2)} USD</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterMangaGenre(genre, button) {
+            document.querySelectorAll('.btn-genre').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            if (genre === 'todos') {
+                renderMangaItems(mangaProducts);
+            } else {
+                const filtered = mangaProducts.filter(item => item.genre === genre);
+                renderMangaItems(filtered);
+            }
+        }
+
+        function renderAnimeItems() {
+            const grid = document.getElementById('anime-items-grid');
+            grid.innerHTML = "";
+            animeProducts.forEach(item => {
+                grid.innerHTML += `
+                    <div class="card">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="card-body">
+                            <div class="card-title">${item.name}</div>
+                            <p class="card-price">$${item.price.toFixed(2)} USD</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderWattpadStories() {
+            const list = document.getElementById('wattpad-items-list');
+            list.innerHTML = "";
+            wattpadStories.forEach(item => {
+                list.innerHTML += `
+                    <div class="fanfic-card">
+                        <img class="fanfic-img" src="${item.img}" alt="${item.title}">
+                        <div class="fanfic-details">
+                            <span class="badge-wattpad">Recomendado</span>
+                            <div class="fanfic-title">${item.title}</div>
+                            <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.3rem;">Autor: @${item.author}</div>
+                            <div class="stars">${item.score} <span style="color: var(--text-muted); font-size: 0.85rem;">(${item.reviews})</span></div>
+                            <p style="font-size: 0.95rem; line-height: 1.5; color: #d1d5db; margin-bottom: 1rem;">${item.synopsis}</p>
+                            <a href="${item.url}" target="_blank" class="btn-read"><i class="fa-brands fa-solid fa-book-open"></i> Leer en Wattpad</a>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- SISTEMA DE BÚSQUEDA ---
+        function buscarContenido() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            if (!query) return;
+
+            // Buscar en todos los arreglos
+            const kpopFound = kpopProducts.filter(i => i.name.toLowerCase().includes(query) || i.member.toLowerCase().includes(query));
+            const mangasFound = mangaProducts.filter(i => i.name.toLowerCase().includes(query) || i.genre.toLowerCase().includes(query));
+            
+            // Si encuentra Kpop, nos cambia de pestaña y filtra
+            if (kpopFound.length > 0) {
+                switchPage('tab-kpop', document.querySelectorAll('.nav-link')[1]);
+                renderKpopItems(kpopFound);
+            } 
+            // Si encuentra mangas, cambia y filtra
+            else if (mangasFound.length > 0) {
+                switchPage('tab-mangas', document.querySelectorAll('.nav-link')[2]);
+                renderMangaItems(mangasFound);
+            } else {
+                alert("No encontramos coincidencias para: " + query);
+            }
+        }
+
+        // Permitir búsqueda al presionar "Enter" en el buscador
+        document.getElementById('search-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                buscarContenido();
+            }
+        });
+
+        // --- INICIALIZACIÓN ---
+        window.onload = function() {
+            // Mostrar por defecto BTS en Kpop y todos en Manga al iniciar
+            renderKpopItems(kpopProducts.filter(i => i.group === 'bts'));
+            renderMangaItems(mangaProducts);
+            renderAnimeItems();
+            renderWattpadStories();
+            setTimeout(refreshDecorations, 0);
+            renderFavorites();
+        };
+
+        // --- FUNCIONES EXTRA: FAVORITOS, CARRITO, LOGIN DEMO Y BÚSQUEDA GLOBAL ---
+        const favoriteItems = new Set();
+        const cartItems = [];
+        let currentSearch = "";
+
+        function getAllProducts() {
+            return [
+                ...kpopProducts.map(p => ({...p, type:"kpop", price:Number(p.price), subtitle:p.member})),
+                ...mangaProducts.map(p => ({...p, type:"manga", price:Number(p.price), subtitle:p.genre})),
+                ...animeProducts.map(p => ({...p, type:"anime", price:Number(p.price), subtitle:"Coleccionable"}))
+            ];
+        }
+
+        function productKey(item) { return item.type + "-" + item.id; }
+        function money(value) { return "$" + Number(value).toFixed(2); }
+
+        function enhanceProductCards() {
+            document.querySelectorAll("#inicio-novedades .card").forEach((card, i) => {
+                const product = [
+                    {id:1,type:"kpop",name:"Photocard Especial de Jungkook (BTS)",price:8,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR39HaHZnuPwz6FpctrRxc-X7wfpwLVCMab6z3mQJ5W0A&s=10"},
+                    {id:1,type:"manga",name:"Demon Slayer Vol. 1 (Español)",price:12.00,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU1d8OWogrhfX22lkRVE0jOgAwQ-sdstgSrpLcyzzDHg&s=10"},
+                    {id:1,type:"anime",name:"Figura Luffy Nika Gear 5",price:89,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHNJVx9kun8Tl6cMyxFTc460xpZkWL8gjkERfSlISDZBCBas9ikqw3X83L&s=10"}
+                ][i];
+                addCardActions(card, product);
+            });
+        }
+
+        function addCardActions(card, product) {
+            if (card.querySelector(".card-actions")) return;
+            const key = productKey(product);
+            const actions = document.createElement("div");
+            actions.className = "card-actions";
+            actions.innerHTML = `
+                <button class="small-action ${favoriteItems.has(key) ? "favorite-on" : ""}" onclick="toggleFavorite('${key}')" aria-label="Guardar favorito">
+                    <i class="${favoriteItems.has(key) ? "fa-solid" : "fa-regular"} fa-heart"></i> Favorito
+                </button>
+                <button class="small-action" onclick="addToCart('${key}')"><i class="fa-solid fa-plus"></i> Añadir</button>`;
+            card.appendChild(actions);
+        }
+
+        function decorateDynamicGrid(gridId, type) {
+            const grid = document.getElementById(gridId);
+            if (!grid) return;
+            const products = getAllProducts().filter(p => p.type === type);
+            [...grid.querySelectorAll(".card")].forEach((card, index) => {
+                const product = products[index];
+                if (product) addCardActions(card, product);
+            });
+        }
+
+        function toggleFavorite(key) {
+            if (favoriteItems.has(key)) favoriteItems.delete(key);
+            else favoriteItems.add(key);
+            refreshDecorations();
+            renderFavorites();
+        }
+
+        function refreshDecorations() {
+            enhanceProductCards();
+            decorateDynamicGrid("kpop-items-grid", "kpop");
+            decorateDynamicGrid("manga-items-grid", "manga");
+            decorateDynamicGrid("anime-items-grid", "anime");
+            document.querySelectorAll(".card-actions .small-action:first-child").forEach(button => {
+                const card = button.closest(".card");
+                const title = card?.querySelector(".card-title")?.textContent || "";
+                const product = getAllProducts().find(p => p.name === title || title.includes(p.name));
+                if (product) {
+                    const on = favoriteItems.has(productKey(product));
+                    button.classList.toggle("favorite-on", on);
+                    button.innerHTML = `<i class="${on ? "fa-solid" : "fa-regular"} fa-heart"></i> Favorito`;
+                }
+            });
+        }
+
+        function renderFavorites() {
+            const grid = document.getElementById("favorites-grid");
+            const empty = document.getElementById("favorites-empty");
+            if (!grid || !empty) return;
+            const items = getAllProducts().filter(p => favoriteItems.has(productKey(p)));
+            grid.innerHTML = "";
+            empty.style.display = items.length ? "none" : "block";
+            items.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `<img src="${item.img}" alt="${item.name}"><div class="card-body"><div class="card-title">${item.name}</div><p class="card-price">${money(item.price)}</p></div>`;
+                addCardActions(card, item);
+                grid.appendChild(card);
+            });
+        }
+
+        function addToCart(key) {
+            const item = getAllProducts().find(p => productKey(p) === key);
+            if (!item) return;
+            cartItems.push(item);
+            document.getElementById("cart-count").textContent = cartItems.length;
+            const button = document.querySelector(`button[onclick="addToCart('${key}')"]`);
+            if (button) {
+                const old = button.innerHTML;
+                button.innerHTML = '<i class="fa-solid fa-check"></i> Añadido';
+                setTimeout(() => { if (button.isConnected) button.innerHTML = old; }, 1000);
+            }
+        }
+
+        function openCart() {
+            renderCart();
+            document.getElementById("cart-modal").classList.add("open");
+        }
+        function closeCart() { document.getElementById("cart-modal").classList.remove("open"); }
+        function renderCart() {
+            const container = document.getElementById("cart-items");
+            const total = cartItems.reduce((sum, item) => sum + item.price, 0);
+            container.innerHTML = cartItems.length ? cartItems.map((item, index) => `
+                <div class="cart-line"><div><b>${item.name}</b><small>${money(item.price)}</small></div>
+                <button onclick="removeFromCart(${index})" aria-label="Quitar artículo"><i class="fa-solid fa-trash"></i></button></div>`).join("") :
+                '<p class="empty-state">Tu carrito está vacío por ahora.</p>';
+            document.getElementById("cart-total").textContent = money(total);
+            document.getElementById("cart-count").textContent = cartItems.length;
+        }
+        function removeFromCart(index) {
+            cartItems.splice(index, 1);
+            renderCart();
+        }
+        function checkoutDemo() {
+            alert("¡Gracias por probar FanVerse! Esta es una demo, así que no se realizó ningún pedido ni pago.");
+        }
+
+        function openLogin() { document.getElementById("login-modal").classList.add("open"); }
+        function closeLogin() { document.getElementById("login-modal").classList.remove("open"); }
+        function closeModalOutside(event, id) {
+            if (event.target.id === id) document.getElementById(id).classList.remove("open");
+        }
+        document.getElementById("login-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            const email = document.getElementById("login-email").value.trim();
+            document.getElementById("login-message").textContent =
+                "¡Hola, " + email + "! Has iniciado sesión en modo demostración. No se guardaron ni enviaron tus datos.";
+        });
+
+        // Búsqueda ampliada: encuentra K-Pop, manga, anime y títulos de fanfics.
+        const originalBuscarContenido = buscarContenido;
+        function buscarContenido() {
+            const query = document.getElementById("search-input").value.toLowerCase().trim();
+            if (!query) {
+                alert("Escribe algo para buscar en FanVerse.");
+                return;
+            }
+            const all = getAllProducts();
+            const productMatches = all.filter(p =>
+                p.name.toLowerCase().includes(query) ||
+                (p.member || "").toLowerCase().includes(query) ||
+                (p.genre || "").toLowerCase().includes(query) ||
+                (p.group || "").toLowerCase().includes(query)
+            );
+            const storyMatches = wattpadStories.filter(s =>
+                s.title.toLowerCase().includes(query) ||
+                s.author.toLowerCase().includes(query) ||
+                s.synopsis.toLowerCase().includes(query)
+            );
+            if (productMatches.length) {
+                const first = productMatches[0];
+                const tabIndex = first.type === "kpop" ? 1 : first.type === "manga" ? 2 : 3;
+                switchPage(first.type === "kpop" ? "tab-kpop" : first.type === "manga" ? "tab-mangas" : "tab-anime",
+                           document.querySelectorAll(".nav-link")[tabIndex]);
+                if (first.type === "kpop") renderKpopItems(productMatches.filter(p => p.type === "kpop"));
+                if (first.type === "manga") renderMangaItems(productMatches.filter(p => p.type === "manga"));
+                if (first.type === "anime") {
+                    const grid = document.getElementById("anime-items-grid");
+                    grid.innerHTML = "";
+                    productMatches.filter(p => p.type === "anime").forEach(item => {
+                        const card = document.createElement("div");
+                        card.className = "card";
+                        card.innerHTML = `<img src="${item.img}" alt="${item.name}"><div class="card-body"><div class="card-title">${item.name}</div><p class="card-price">${money(item.price)}</p></div>`;
+                        grid.appendChild(card);
+                    });
+                }
+                setTimeout(refreshDecorations, 0);
+            } else if (storyMatches.length) {
+                switchPage("tab-wattpad", document.querySelectorAll(".nav-link")[4]);
+                renderWattpadStories();
+                alert("Encontramos " + storyMatches.length + " historia(s) relacionada(s). Revisa la sección Wattpad.");
+            } else {
+                alert("No encontramos coincidencias para: " + query + ". Prueba con anime, BTS, manga o Wattpad.");
+            }
+        }
+
+        // Cerrar ventanas con Escape.
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeLogin();
+                closeCart();
+            }
+        });
+
+    </script>
+</body>
+</html>                                                                                                                                              Ayudame modificando ese codigo, agregale mas cosas, cambiale los colores
